@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZ-900 Azure Fundamentals - Interactive Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fab fa-microsoft"></i>
+            <span>AZ-900 Azure Fundamentals</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+            <button class="nav-item" data-section="cloud-concepts">
+                <i class="fas fa-cloud"></i> Cloud Concepts
+            </button>
+            <button class="nav-item" data-section="core-services">
+                <i class="fas fa-server"></i> Core Services
+            </button>
+            <button class="nav-item" data-section="security">
+                <i class="fas fa-shield-alt"></i> Security & Compliance
+            </button>
+            <button class="nav-item" data-section="mock-test">
+                <i class="fas fa-clipboard-check"></i> Mock Tests
+            </button>
+            <button class="nav-item" data-section="progress">
+                <i class="fas fa-chart-line"></i> Progress
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="hero">
+                <h1>Master Azure AZ-900 Fundamentals</h1>
+                <p>Comprehensive interactive learning platform for Microsoft Azure Fundamentals certification</p>
+            </div>
+            
+            <div class="progress-overview">
+                <div class="progress-card">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text">0% Complete</span>
+                </div>
+            </div>
+
+            <div class="section-grid">
+                <div class="section-card" data-target="cloud-concepts">
+                    <div class="card-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud Concepts</h3>
+                    <p>Learn cloud computing fundamentals, service models, and deployment types</p>
+                    <div class="card-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0/8 Topics</span>
+                    </div>
+                </div>
+
+                <div class="section-card" data-target="core-services">
+                    <div class="card-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Core Azure Services</h3>
+                    <p>Explore Azure compute, networking, storage, and management tools</p>
+                    <div class="card-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0/12 Topics</span>
+                    </div>
+                </div>
+
+                <div class="section-card" data-target="security">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security & Compliance</h3>
+                    <p>Master Azure security, identity management, and compliance features</p>
+                    <div class="card-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0/10 Topics</span>
+                    </div>
+                </div>
+
+                <div class="section-card" data-target="mock-test">
+                    <div class="card-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Mock Tests</h3>
+                    <p>Practice with real AZ-900 exam style questions and scenarios</p>
+                    <div class="card-progress">
+                        <div class="progress-bar small">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0/5 Tests</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cloud Concepts Section -->
+        <section id="cloud-concepts" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-cloud"></i> Cloud Concepts</h1>
+                <p>Master the fundamental concepts of cloud computing and Microsoft Azure</p>
+            </div>
+
+            <div class="learning-modules">
+                <div class="module-card" data-module="cloud-basics">
+                    <h3>1. Cloud Computing Basics</h3>
+                    <p>Understanding on-demand resources, scalability, and cost-effectiveness</p>
+                    <div class="module-status">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Start Learning</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="service-models">
+                    <h3>2. Cloud Service Models</h3>
+                    <p>IaaS, PaaS, SaaS - Understanding the service layer stack</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="deployment-models">
+                    <h3>3. Cloud Deployment Models</h3>
+                    <p>Public, Private, and Hybrid cloud deployment strategies</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="shared-responsibility">
+                    <h3>4. Shared Responsibility Model</h3>
+                    <p>Understanding Azure vs Customer responsibilities</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Section -->
+        <section id="core-services" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-server"></i> Core Azure Services</h1>
+                <p>Explore Azure's fundamental services and capabilities</p>
+            </div>
+
+            <div class="learning-modules">
+                <div class="module-card" data-module="azure-accounts">
+                    <h3>1. Azure Accounts & Subscriptions</h3>
+                    <p>Management groups, subscriptions, and billing</p>
+                    <div class="module-status">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Start Learning</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="management-tools">
+                    <h3>2. Azure Management Tools</h3>
+                    <p>Portal, CLI, PowerShell, Cloud Shell, ARM templates</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="compute-services">
+                    <h3>3. Azure Compute Services</h3>
+                    <p>Virtual Machines, Functions, Containers, App Services</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="networking">
+                    <h3>4. Azure Networking</h3>
+                    <p>Virtual Networks, VPNs, ExpressRoute, NSGs</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="storage">
+                    <h3>5. Azure Storage Services</h3>
+                    <p>Blob, File, Queue, Table storage and management</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section id="security" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-shield-alt"></i> Security, Privacy, Compliance & Trust</h1>
+                <p>Learn Azure security features and compliance frameworks</p>
+            </div>
+
+            <div class="learning-modules">
+                <div class="module-card" data-module="identity-access">
+                    <h3>1. Identity & Access Management</h3>
+                    <p>Azure AD, RBAC, Multi-factor authentication</p>
+                    <div class="module-status">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Start Learning</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="network-security">
+                    <h3>2. Network Security</h3>
+                    <p>NSGs, Firewall, DDoS Protection</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="compliance">
+                    <h3>3. Compliance & Trust</h3>
+                    <p>Trust Center, certifications, privacy controls</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-module="cost-management">
+                    <h3>4. Cost Management & SLAs</h3>
+                    <p>Pricing models, calculators, and service level agreements</p>
+                    <div class="module-status">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Previous Module</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section id="mock-test" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-clipboard-check"></i> Mock Tests</h1>
+                <p>Practice with AZ-900 exam style questions</p>
+            </div>
+
+            <div class="test-options">
+                <div class="test-card">
+                    <h3>Quick Test (10 Questions)</h3>
+                    <p>15 minutes • Mixed topics</p>
+                    <button class="btn-primary" onclick="startTest('quick')">Start Quick Test</button>
+                </div>
+
+                <div class="test-card">
+                    <h3>Practice Test (30 Questions)</h3>
+                    <p>45 minutes • Full coverage</p>
+                    <button class="btn-primary" onclick="startTest('practice')">Start Practice Test</button>
+                </div>
+
+                <div class="test-card">
+                    <h3>Full Mock Exam (60 Questions)</h3>
+                    <p>85 minutes • Real exam simulation</p>
+                    <button class="btn-primary" onclick="startTest('full')">Start Full Mock Exam</button>
+                </div>
+            </div>
+
+            <div id="test-interface" class="test-interface hidden">
+                <div class="test-header">
+                    <div class="test-info">
+                        <span id="question-counter">Question 1 of 10</span>
+                        <span id="test-timer">15:00</span>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div id="question-text"></div>
+                    <div id="question-options"></div>
+                </div>
+
+                <div class="test-controls">
+                    <button id="prev-btn" class="btn-secondary" disabled>Previous</button>
+                    <button id="next-btn" class="btn-primary">Next</button>
+                    <button id="submit-btn" class="btn-success hidden">Submit Test</button>
+                </div>
+            </div>
+
+            <div id="test-results" class="test-results hidden">
+                <h3>Test Results</h3>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <div class="score-details">
+                        <p id="score-text">You scored 0 out of 0</p>
+                        <p id="pass-status"></p>
+                    </div>
+                </div>
+                <div class="topic-breakdown">
+                    <h4>Performance by Topic</h4>
+                    <div id="topic-scores"></div>
+                </div>
+                <button class="btn-primary" onclick="reviewAnswers()">Review Answers</button>
+                <button class="btn-secondary" onclick="retakeTest()">Retake Test</button>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-chart-line"></i> Your Progress</h1>
+                <p>Track your learning journey and exam readiness</p>
+            </div>
+
+            <div class="progress-dashboard">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <h3>Overall Progress</h3>
+                        <div class="stat-value">0%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Tests Completed</h3>
+                        <div class="stat-value">0</div>
+                        <p>out of 5 available tests</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Average Score</h3>
+                        <div class="stat-value">-%</div>
+                        <p>across all tests</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Study Time</h3>
+                        <div class="stat-value">0h</div>
+                        <p>total time invested</p>
+                    </div>
+                </div>
+
+                <div class="achievement-section">
+                    <h3>Achievements</h3>
+                    <div class="achievement-grid">
+                        <div class="achievement-badge locked">
+                            <i class="fas fa-trophy"></i>
+                            <span>First Steps</span>
+                            <p>Complete your first module</p>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <i class="fas fa-brain"></i>
+                            <span>Knowledge Seeker</span>
+                            <p>Complete all modules in a section</p>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <i class="fas fa-target"></i>
+                            <span>Test Master</span>
+                            <p>Score 80% or higher on a test</p>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Exam Ready</span>
+                            <p>Complete all modules and tests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Learning Content -->
+    <div id="learning-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Learning content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary" id="complete-module" onclick="completeModule()">Mark as Complete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
