@@ -154,6 +154,363 @@ function completeModule() {
     closeModal();
 }
 
+// Advanced concepts functionality
+function showAdvanced(moduleId) {
+    const advancedModal = document.getElementById('advanced-modal');
+    const advancedTitle = document.getElementById('advanced-modal-title');
+    const advancedBody = document.getElementById('advanced-modal-body');
+    
+    const advancedContent = getAdvancedContent(moduleId);
+    
+    advancedTitle.textContent = advancedContent.title;
+    advancedBody.innerHTML = advancedContent.content;
+    
+    advancedModal.style.display = 'block';
+}
+
+function closeAdvancedModal() {
+    document.getElementById('advanced-modal').style.display = 'none';
+}
+
+function bookmarkAdvanced() {
+    const bookmarked = JSON.parse(localStorage.getItem('az900-bookmarks') || '[]');
+    const currentTitle = document.getElementById('advanced-modal-title').textContent;
+    
+    if (!bookmarked.includes(currentTitle)) {
+        bookmarked.push(currentTitle);
+        localStorage.setItem('az900-bookmarks', JSON.stringify(bookmarked));
+        showNotification('Advanced concept bookmarked for review!', 'success');
+    } else {
+        showNotification('This concept is already bookmarked.', 'info');
+    }
+}
+
+function getAdvancedContent(moduleId) {
+    const advancedConcepts = {
+        'cloud-basics': {
+            title: 'Advanced Cloud Computing Concepts',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Cloud Computing Architecture Patterns</h3>
+                    <h4>Multi-Tenancy & Resource Isolation</h4>
+                    <p>Understanding how cloud providers ensure security and performance isolation between customers:</p>
+                    <ul>
+                        <li><strong>Hypervisor-based isolation:</strong> Virtual machines provide strong isolation through hardware virtualization</li>
+                        <li><strong>Container-based isolation:</strong> Lighter weight but with shared kernel considerations</li>
+                        <li><strong>Network isolation:</strong> Software-defined networking creates virtual network boundaries</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Key Insight:</strong> Azure uses both hypervisor and container technologies to provide different levels of isolation based on service requirements.
+                    </div>
+                    
+                    <h4>Elasticity vs. Scalability</h4>
+                    <p>While often used interchangeably, these concepts have distinct meanings:</p>
+                    <ul>
+                        <li><strong>Scalability:</strong> The ability to handle increased load by adding resources</li>
+                        <li><strong>Elasticity:</strong> The automatic scaling up and down based on demand</li>
+                    </ul>
+                    
+                    <h4>Cloud Economics & FinOps</h4>
+                    <div class="tip">
+                        <strong>Advanced Cost Optimization:</strong> Understanding Reserved Instances, Spot Pricing, and Azure Hybrid Benefits can reduce costs by 30-60%.
+                    </div>
+                    
+                    <h4>Latency Considerations</h4>
+                    <ul>
+                        <li><strong>Edge computing:</strong> Moving computation closer to data sources</li>
+                        <li><strong>Content Delivery Networks (CDN):</strong> Geographic distribution of static content</li>
+                        <li><strong>Azure availability zones:</strong> Low-latency connections within regions</li>
+                    </ul>
+                    
+                    <div class="warning">
+                        <strong>Common Misconception:</strong> "The cloud is always faster" - Network latency and geographic distance still matter significantly.
+                    </div>
+                </div>
+            `
+        },
+        
+        'service-models': {
+            title: 'Advanced Service Models & Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Deep Dive into Service Models</h3>
+                    
+                    <h4>Infrastructure as a Service (IaaS) - Advanced Concepts</h4>
+                    <ul>
+                        <li><strong>Bare metal servers:</strong> Direct hardware access for performance-critical applications</li>
+                        <li><strong>Custom virtual machine images:</strong> Golden images and Infrastructure as Code</li>
+                        <li><strong>Network virtualization:</strong> Software-defined networking (SDN) and micro-segmentation</li>
+                    </ul>
+                    
+                    <div class="code-example">
+Azure Resource Manager Template Example:
+{
+  "resources": [{
+    "type": "Microsoft.Compute/virtualMachines",
+    "apiVersion": "2021-03-01",
+    "properties": {
+      "hardwareProfile": {
+        "vmSize": "Standard_DS2_v2"
+      }
+    }
+  }]
+}
+                    </div>
+                    
+                    <h4>Platform as a Service (PaaS) - Advanced Patterns</h4>
+                    <ul>
+                        <li><strong>Microservices architecture:</strong> Container orchestration with Azure Kubernetes Service</li>
+                        <li><strong>Serverless computing:</strong> Event-driven architecture with Azure Functions</li>
+                        <li><strong>Database PaaS:</strong> Managed databases with automatic scaling and backup</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>PaaS Decision Matrix:</strong> Choose PaaS when you want to focus on application logic rather than infrastructure management.
+                    </div>
+                    
+                    <h4>Software as a Service (SaaS) - Integration Patterns</h4>
+                    <ul>
+                        <li><strong>API-first architecture:</strong> RESTful APIs and webhooks for integration</li>
+                        <li><strong>Single Sign-On (SSO):</strong> Identity federation with Azure Active Directory</li>
+                        <li><strong>Data portability:</strong> Export capabilities and vendor lock-in considerations</li>
+                    </ul>
+                    
+                    <h4>Emerging Models</h4>
+                    <div class="tip">
+                        <strong>Function as a Service (FaaS):</strong> Event-driven, pay-per-execution model that's gaining popularity for specific use cases.
+                    </div>
+                </div>
+            `
+        },
+        
+        'deployment-models': {
+            title: 'Advanced Cloud Deployment Strategies',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Sophisticated Deployment Models</h3>
+                    
+                    <h4>Hybrid Cloud Architecture Patterns</h4>
+                    <ul>
+                        <li><strong>Cloud bursting:</strong> Temporary extension to public cloud during peak loads</li>
+                        <li><strong>Data residency compliance:</strong> Keeping sensitive data on-premises while processing in cloud</li>
+                        <li><strong>Disaster recovery:</strong> Using cloud as a backup site for on-premises infrastructure</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Azure Arc:</strong> Extends Azure services and management to any infrastructure, enabling true hybrid scenarios.
+                    </div>
+                </div>
+            `
+        },
+        
+        'shared-responsibility': {
+            title: 'Advanced Shared Responsibility & Security Models',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Security Responsibility Matrix</h3>
+                    
+                    <h4>Zero Trust Security Model</h4>
+                    <ul>
+                        <li><strong>Never trust, always verify:</strong> Every access request is authenticated and authorized</li>
+                        <li><strong>Least privilege access:</strong> Users get minimum permissions needed</li>
+                        <li><strong>Assume breach:</strong> Design systems assuming they may be compromised</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Azure Security Center:</strong> Provides unified security management and threat protection across hybrid cloud workloads.
+                    </div>
+                </div>
+            `
+        },
+        
+        'azure-accounts': {
+            title: 'Advanced Azure Account & Subscription Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Enterprise Account Hierarchy</h3>
+                    
+                    <h4>Management Group Strategies</h4>
+                    <ul>
+                        <li><strong>Hierarchical governance:</strong> Policies and access control inheritance</li>
+                        <li><strong>Business unit alignment:</strong> Organizing by department or geography</li>
+                        <li><strong>Environment segregation:</strong> Development, staging, production boundaries</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Subscription Limits:</strong> Each subscription has resource limits (e.g., 25,000 VMs per region). Plan accordingly for large deployments.
+                    </div>
+                </div>
+            `
+        },
+        
+        'management-tools': {
+            title: 'Advanced Azure Management & Automation',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Infrastructure as Code (IaC) Mastery</h3>
+                    
+                    <h4>ARM Templates Advanced Patterns</h4>
+                    <ul>
+                        <li><strong>Nested templates:</strong> Modular, reusable template components</li>
+                        <li><strong>Linked templates:</strong> External template references for complex deployments</li>
+                        <li><strong>Template specs:</strong> Versioned template packages for governance</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Cloud Shell Advantages:</strong> Pre-configured environment with tools and authentication, accessible from any device.
+                    </div>
+                </div>
+            `
+        },
+        
+        'compute-services': {
+            title: 'Advanced Azure Compute Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Compute Service Selection Matrix</h3>
+                    
+                    <h4>Virtual Machines - Advanced Configurations</h4>
+                    <ul>
+                        <li><strong>VM Scale Sets:</strong> Auto-scaling groups with load balancing</li>
+                        <li><strong>Dedicated Hosts:</strong> Single-tenant physical servers for compliance</li>
+                        <li><strong>Ultra SSD:</strong> Sub-millisecond latency for performance-critical applications</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Kubernetes Best Practices:</strong> Use namespaces, resource quotas, and network policies for multi-tenant clusters.
+                    </div>
+                </div>
+            `
+        },
+        
+        'networking': {
+            title: 'Advanced Azure Networking Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Software-Defined Networking in Azure</h3>
+                    
+                    <h4>Virtual Network Advanced Patterns</h4>
+                    <ul>
+                        <li><strong>Hub-spoke topology:</strong> Centralized connectivity and shared services</li>
+                        <li><strong>Mesh networks:</strong> Direct connectivity between all VNets</li>
+                        <li><strong>Transit routing:</strong> Routing through Network Virtual Appliances</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>ExpressRoute Benefits:</strong> Predictable bandwidth, lower latency, and enhanced security compared to internet-based connections.
+                    </div>
+                </div>
+            `
+        },
+        
+        'storage': {
+            title: 'Advanced Azure Storage Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Storage Service Deep Dive</h3>
+                    
+                    <h4>Blob Storage Advanced Features</h4>
+                    <ul>
+                        <li><strong>Access tiers:</strong> Hot, Cool, Archive for cost optimization</li>
+                        <li><strong>Lifecycle management:</strong> Automated tier transitions</li>
+                        <li><strong>Change feed:</strong> Track blob modifications for event-driven architectures</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Performance Tiers:</strong> Premium storage uses SSDs for low-latency, high-IOPS workloads while standard storage uses HDDs for cost-effective capacity.
+                    </div>
+                </div>
+            `
+        },
+        
+        'identity-access': {
+            title: 'Advanced Identity & Access Management',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Zero Trust Identity Architecture</h3>
+                    
+                    <h4>Azure Active Directory Advanced Features</h4>
+                    <ul>
+                        <li><strong>Conditional Access:</strong> Risk-based access policies</li>
+                        <li><strong>Privileged Identity Management (PIM):</strong> Just-in-time admin access</li>
+                        <li><strong>Identity Protection:</strong> AI-powered risk detection</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Passwordless Authentication:</strong> Windows Hello, FIDO2 keys, and Microsoft Authenticator app provide stronger security than traditional passwords.
+                    </div>
+                </div>
+            `
+        },
+        
+        'network-security': {
+            title: 'Advanced Network Security Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Defense in Depth Strategy</h3>
+                    
+                    <h4>Network Security Layers</h4>
+                    <ul>
+                        <li><strong>Perimeter security:</strong> Azure Firewall, WAF, DDoS Protection</li>
+                        <li><strong>Network segmentation:</strong> NSGs, ASGs, VNet isolation</li>
+                        <li><strong>Host-based security:</strong> Endpoint protection, disk encryption</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Firewall Manager:</strong> Centrally manage Azure Firewall policies across multiple subscriptions and regions.
+                    </div>
+                </div>
+            `
+        },
+        
+        'compliance': {
+            title: 'Advanced Compliance & Trust Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Compliance Framework Implementation</h3>
+                    
+                    <h4>Microsoft Trust Center Deep Dive</h4>
+                    <ul>
+                        <li><strong>Compliance offerings:</strong> 90+ compliance certifications globally</li>
+                        <li><strong>Transparency reports:</strong> Government data requests and responses</li>
+                        <li><strong>Audit reports:</strong> SOC, ISO, FedRAMP documentation</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Azure Sovereign Clouds:</strong> Azure Government, Azure Germany, and Azure China provide additional data sovereignty guarantees.
+                    </div>
+                </div>
+            `
+        },
+        
+        'cost-management': {
+            title: 'Advanced Cost Management & SLA Architecture',
+            content: `
+                <div class="advanced-concept">
+                    <h3>Cloud Financial Management (FinOps)</h3>
+                    
+                    <h4>Cost Optimization Strategies</h4>
+                    <ul>
+                        <li><strong>Right-sizing:</strong> Match resources to actual usage patterns</li>
+                        <li><strong>Reserved Instances:</strong> 1-3 year commitments for predictable workloads</li>
+                        <li><strong>Azure Spot VMs:</strong> Up to 90% savings for fault-tolerant workloads</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>Azure Hybrid Benefit:</strong> Use existing Windows Server and SQL Server licenses in Azure for up to 40% savings.
+                    </div>
+                </div>
+            `
+        }
+    };
+    
+    return advancedConcepts[moduleId] || {
+        title: 'Advanced Concepts Coming Soon',
+        content: '<p>Advanced concepts for this topic are currently being developed. Please check back soon!</p>'
+    };
+}
+
 function getSectionFromModule(moduleId) {
     const cloudModules = ['cloud-basics', 'service-models', 'deployment-models', 'shared-responsibility'];
     const coreModules = ['azure-accounts', 'management-tools', 'compute-services', 'networking', 'storage'];

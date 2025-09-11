@@ -274,6 +274,13 @@ body {
     font-size: 0.9rem;
 }
 
+.module-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 150px;
+}
+
 .module-status {
     display: flex;
     align-items: center;
@@ -284,6 +291,32 @@ body {
 
 .module-status i {
     font-size: 1.2rem;
+}
+
+.btn-advanced {
+    background: linear-gradient(45deg, #6f42c1, #563d7c);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.btn-advanced:hover {
+    background: linear-gradient(45deg, #563d7c, #4e2a84);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(111, 66, 193, 0.3);
+}
+
+.btn-advanced i {
+    font-size: 0.9rem;
 }
 
 /* Test options */
@@ -605,6 +638,83 @@ body {
     display: flex;
     justify-content: flex-end;
     gap: 1rem;
+}
+
+/* Advanced Modal Specific Styles */
+.advanced-modal-content {
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.advanced-modal-content .modal-header {
+    background: linear-gradient(135deg, #6f42c1, #563d7c);
+}
+
+.advanced-modal-body {
+    padding: 2.5rem;
+    font-size: 1.1rem;
+}
+
+.advanced-concept {
+    margin-bottom: 2.5rem;
+    border-left: 4px solid #6f42c1;
+    padding-left: 1.5rem;
+}
+
+.advanced-concept h3 {
+    color: #6f42c1;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.advanced-concept h4 {
+    color: #333;
+    margin: 1.5rem 0 0.8rem 0;
+    font-size: 1.1rem;
+}
+
+.advanced-concept ul, .advanced-concept ol {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.advanced-concept li {
+    margin-bottom: 0.5rem;
+}
+
+.advanced-concept .highlight {
+    background: linear-gradient(120deg, rgba(111, 66, 193, 0.1) 0%, rgba(111, 66, 193, 0.05) 100%);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border-left: 3px solid #6f42c1;
+}
+
+.advanced-concept .code-example {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.advanced-concept .warning {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 3px solid #ffc107;
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+}
+
+.advanced-concept .tip {
+    background: rgba(40, 167, 69, 0.1);
+    border-left: 3px solid #28a745;
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
 }
 
 /* Learning content styles */
