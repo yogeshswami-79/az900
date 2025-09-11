@@ -43,7 +43,7 @@ function saveProgress() {
 }
 
 // Initialize the application
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     loadProgress();
     initializeNavigation();
     initializeModals();
@@ -100,8 +100,8 @@ function initializeModals() {
     moduleCards.forEach(card => {
         card.addEventListener('click', () => {
             const moduleId = card.dataset.module;
-            const isLocked = card.querySelector('.fa-lock');
-            
+            const isLocked = false; //card.querySelector('.fa-lock');
+
             if (!isLocked) {
                 openLearningModule(moduleId);
             }
@@ -120,13 +120,13 @@ function openLearningModule(moduleId) {
     const modal = document.getElementById('learning-modal');
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
-    
+
     currentModule = moduleId;
-    
+
     const moduleContent = getModuleContent(moduleId);
     modalTitle.textContent = moduleContent.title;
     modalBody.innerHTML = moduleContent.content;
-    
+
     modal.style.display = 'block';
 }
 
@@ -137,20 +137,20 @@ function closeModal() {
 
 function completeModule() {
     if (!currentModule) return;
-    
+
     // Mark module as completed
     const section = getSectionFromModule(currentModule);
     if (section && !learningProgress[section].completed.includes(currentModule)) {
         learningProgress[section].completed.push(currentModule);
         saveProgress();
-        
+
         // Unlock next module
         unlockNextModule(currentModule);
-        
+
         // Show completion message
         showNotification('Module completed! Great job!', 'success');
     }
-    
+
     closeModal();
 }
 
@@ -158,7 +158,7 @@ function getSectionFromModule(moduleId) {
     const cloudModules = ['cloud-basics', 'service-models', 'deployment-models', 'shared-responsibility'];
     const coreModules = ['azure-accounts', 'management-tools', 'compute-services', 'networking', 'storage'];
     const securityModules = ['identity-access', 'network-security', 'compliance', 'cost-management'];
-    
+
     if (cloudModules.includes(moduleId)) return 'cloudConcepts';
     if (coreModules.includes(moduleId)) return 'coreServices';
     if (securityModules.includes(moduleId)) return 'security';
@@ -168,24 +168,24 @@ function getSectionFromModule(moduleId) {
 function unlockNextModule(completedModule) {
     const moduleCards = document.querySelectorAll('.module-card');
     let foundCurrent = false;
-    
+
     moduleCards.forEach(card => {
         if (foundCurrent) {
             const status = card.querySelector('.module-status');
             const icon = status.querySelector('i');
             const text = status.querySelector('span');
-            
+
             icon.className = 'fas fa-play-circle';
             text.textContent = 'Start Learning';
             foundCurrent = false;
         }
-        
+
         if (card.dataset.module === completedModule) {
             foundCurrent = true;
             const status = card.querySelector('.module-status');
             const icon = status.querySelector('i');
             const text = status.querySelector('span');
-            
+
             icon.className = 'fas fa-check-circle';
             text.textContent = 'Completed';
             card.classList.add('completed');
@@ -202,11 +202,11 @@ function startTest(testType) {
         timeLimit: getTestTimeLimit(testType),
         startTime: Date.now()
     };
-    
+
     currentQuestionIndex = 0;
     userAnswers = new Array(questions.length).fill(null);
     testInProgress = true;
-    
+
     showTestInterface();
     displayQuestion();
     startTestTimer();
@@ -215,21 +215,21 @@ function startTest(testType) {
 function generateTestQuestions(testType) {
     const allQuestions = getTestQuestions();
     let numQuestions;
-    
-    switch(testType) {
+
+    switch (testType) {
         case 'quick': numQuestions = 10; break;
         case 'practice': numQuestions = 30; break;
         case 'full': numQuestions = 60; break;
         default: numQuestions = 10;
     }
-    
+
     // Shuffle and select questions
     const shuffled = allQuestions.sort(() => 0.5 - Math.random());
     return shuffled.slice(0, numQuestions);
 }
 
 function getTestTimeLimit(testType) {
-    switch(testType) {
+    switch (testType) {
         case 'quick': return 15 * 60; // 15 minutes
         case 'practice': return 45 * 60; // 45 minutes
         case 'full': return 85 * 60; // 85 minutes
@@ -240,7 +240,7 @@ function getTestTimeLimit(testType) {
 function showTestInterface() {
     document.querySelector('.test-options').style.display = 'none';
     document.getElementById('test-interface').classList.remove('hidden');
-    
+
     document.getElementById('prev-btn').addEventListener('click', previousQuestion);
     document.getElementById('next-btn').addEventListener('click', nextQuestion);
     document.getElementById('submit-btn').addEventListener('click', submitTest);
@@ -251,10 +251,10 @@ function displayQuestion() {
     const questionText = document.getElementById('question-text');
     const questionOptions = document.getElementById('question-options');
     const questionCounter = document.getElementById('question-counter');
-    
+
     questionCounter.textContent = `Question ${currentQuestionIndex + 1} of ${currentTest.questions.length}`;
     questionText.textContent = question.question;
-    
+
     questionOptions.innerHTML = '';
     question.options.forEach((option, index) => {
         const optionDiv = document.createElement('div');
@@ -266,10 +266,10 @@ function displayQuestion() {
         `;
         questionOptions.appendChild(optionDiv);
     });
-    
+
     // Update navigation buttons
     document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
-    
+
     if (currentQuestionIndex === currentTest.questions.length - 1) {
         document.getElementById('next-btn').classList.add('hidden');
         document.getElementById('submit-btn').classList.remove('hidden');
@@ -277,7 +277,7 @@ function displayQuestion() {
         document.getElementById('next-btn').classList.remove('hidden');
         document.getElementById('submit-btn').classList.add('hidden');
     }
-    
+
     // Add event listeners for answer selection
     document.querySelectorAll('input[name="answer"]').forEach(input => {
         input.addEventListener('change', (e) => {
@@ -303,14 +303,14 @@ function nextQuestion() {
 function startTestTimer() {
     let timeRemaining = currentTest.timeLimit;
     const timerDisplay = document.getElementById('test-timer');
-    
+
     testTimer = setInterval(() => {
         timeRemaining--;
-        
+
         const minutes = Math.floor(timeRemaining / 60);
         const seconds = timeRemaining % 60;
         timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
-        
+
         if (timeRemaining <= 0) {
             clearInterval(testTimer);
             submitTest();
@@ -321,10 +321,10 @@ function startTestTimer() {
 function submitTest() {
     clearInterval(testTimer);
     testInProgress = false;
-    
+
     const score = calculateScore();
     displayTestResults(score);
-    
+
     // Save test completion
     learningProgress.testsCompleted.push({
         type: currentTest.type,
@@ -332,21 +332,21 @@ function submitTest() {
         date: new Date().toISOString(),
         answers: userAnswers
     });
-    
+
     saveProgress();
 }
 
 function calculateScore() {
     let correct = 0;
-    
+
     currentTest.questions.forEach((question, index) => {
         if (userAnswers[index] === question.correct) {
             correct++;
         }
     });
-    
+
     const percentage = Math.round((correct / currentTest.questions.length) * 100);
-    
+
     return {
         correct: correct,
         total: currentTest.questions.length,
@@ -358,13 +358,13 @@ function calculateScore() {
 function displayTestResults(score) {
     document.getElementById('test-interface').classList.add('hidden');
     document.getElementById('test-results').classList.remove('hidden');
-    
+
     document.getElementById('score-percentage').textContent = `${score.percentage}%`;
     document.getElementById('score-text').textContent = `You scored ${score.correct} out of ${score.total}`;
-    document.getElementById('pass-status').textContent = score.passed ? 
-        'Congratulations! You passed!' : 
+    document.getElementById('pass-status').textContent = score.passed ?
+        'Congratulations! You passed!' :
         'Keep studying! You need 70% to pass.';
-    
+
     // Topic breakdown
     displayTopicBreakdown();
 }
@@ -372,7 +372,7 @@ function displayTestResults(score) {
 function displayTopicBreakdown() {
     const topicScores = calculateTopicScores();
     const container = document.getElementById('topic-scores');
-    
+
     container.innerHTML = '';
     Object.entries(topicScores).forEach(([topic, score]) => {
         const topicDiv = document.createElement('div');
@@ -394,7 +394,7 @@ function calculateTopicScores() {
         'Core Services': 0,
         'Security': 0
     };
-    
+
     // This would be more sophisticated in a real implementation
     // For now, return sample data
     return {
@@ -416,27 +416,27 @@ function retakeTest() {
 
 // Progress tracking
 function updateProgressDisplay() {
-    const totalModules = learningProgress.cloudConcepts.total + 
-                        learningProgress.coreServices.total + 
-                        learningProgress.security.total;
-    
-    const completedModules = learningProgress.cloudConcepts.completed.length + 
-                           learningProgress.coreServices.completed.length + 
-                           learningProgress.security.completed.length;
-    
+    const totalModules = learningProgress.cloudConcepts.total +
+        learningProgress.coreServices.total +
+        learningProgress.security.total;
+
+    const completedModules = learningProgress.cloudConcepts.completed.length +
+        learningProgress.coreServices.completed.length +
+        learningProgress.security.completed.length;
+
     const overallProgress = Math.round((completedModules / totalModules) * 100);
-    
+
     // Update dashboard progress
     document.querySelectorAll('.progress-fill').forEach(fill => {
         if (fill.closest('.progress-overview')) {
             fill.style.width = `${overallProgress}%`;
         }
     });
-    
+
     document.querySelectorAll('.progress-text').forEach(text => {
         text.textContent = `${overallProgress}% Complete`;
     });
-    
+
     // Update section progress cards
     updateSectionProgress('cloud-concepts', learningProgress.cloudConcepts);
     updateSectionProgress('core-services', learningProgress.coreServices);
@@ -449,7 +449,7 @@ function updateSectionProgress(sectionId, sectionData) {
         const progressFill = card.querySelector('.progress-fill');
         const progressText = card.querySelector('.card-progress span');
         const progress = Math.round((sectionData.completed.length / sectionData.total) * 100);
-        
+
         progressFill.style.width = `${progress}%`;
         progressText.textContent = `${sectionData.completed.length}/${sectionData.total} Topics`;
     }
@@ -476,13 +476,13 @@ function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
     notification.textContent = message;
-    
+
     document.body.appendChild(notification);
-    
+
     setTimeout(() => {
         notification.classList.add('show');
     }, 100);
-    
+
     setTimeout(() => {
         notification.classList.remove('show');
         setTimeout(() => {
@@ -2362,7 +2362,7 @@ function getModuleContent(moduleId) {
         }
         // Add more module content here...
     };
-    
+
     return moduleData[moduleId] || { title: 'Module Not Found', content: '<p>Content not available</p>' };
 }
 
@@ -2373,7 +2373,7 @@ function getTestQuestions() {
             question: "Which cloud service model provides the highest level of control over the underlying infrastructure?",
             options: [
                 "Software as a Service (SaaS)",
-                "Platform as a Service (PaaS)", 
+                "Platform as a Service (PaaS)",
                 "Infrastructure as a Service (IaaS)",
                 "Function as a Service (FaaS)"
             ],
@@ -2707,17 +2707,17 @@ function getTestQuestions() {
 function checkQuiz(quizName, correctAnswer) {
     const selected = document.querySelector(`input[name="${quizName}"]:checked`);
     const button = event.target;
-    
+
     if (!selected) {
         showNotification('Please select an answer first!', 'warning');
         return;
     }
-    
+
     const isCorrect = selected.value === correctAnswer;
     button.textContent = isCorrect ? 'Correct! ✓' : 'Incorrect ✗';
     button.className = isCorrect ? 'btn-success' : 'btn-danger';
     button.disabled = true;
-    
+
     if (isCorrect) {
         showNotification('Correct answer!', 'success');
     } else {
