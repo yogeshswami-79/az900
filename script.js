@@ -192,6 +192,79 @@ function getAdvancedContent(moduleId) {
             content: `
                 <div class="advanced-concept">
                     <h3>Cloud Computing Architecture Patterns</h3>
+                    
+                    <div class="diagram-container">
+                        <h5>Multi-Tenant Cloud Architecture</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#0078d4" />
+                                </marker>
+                            </defs>
+                            
+                            <!-- Physical Infrastructure Layer -->
+                            <rect x="50" y="320" width="700" height="60" class="diagram-layer iaas" />
+                            <text x="400" y="345" class="diagram-text">Physical Infrastructure (Servers, Storage, Network)</text>
+                            
+                            <!-- Hypervisor Layer -->
+                            <rect x="80" y="270" width="640" height="40" class="diagram-layer paas" />
+                            <text x="400" y="295" class="diagram-text">Hypervisor / Container Runtime</text>
+                            
+                            <!-- Tenant 1 -->
+                            <rect x="120" y="180" width="150" height="80" class="diagram-node" />
+                            <text x="195" y="225" class="diagram-text">Tenant 1</text>
+                            <text x="195" y="240" class="diagram-text">Virtual Machines</text>
+                            
+                            <!-- Tenant 2 -->
+                            <rect x="320" y="180" width="150" height="80" class="diagram-node" />
+                            <text x="395" y="225" class="diagram-text">Tenant 2</text>
+                            <text x="395" y="240" class="diagram-text">Containers</text>
+                            
+                            <!-- Tenant 3 -->
+                            <rect x="520" y="180" width="150" height="80" class="diagram-node" />
+                            <text x="595" y="225" class="diagram-text">Tenant 3</text>
+                            <text x="595" y="240" class="diagram-text">Serverless Functions</text>
+                            
+                            <!-- Isolation Boundaries -->
+                            <rect x="110" y="170" width="170" height="100" fill="none" stroke="#28a745" stroke-width="2" stroke-dasharray="5,5" />
+                            <rect x="310" y="170" width="170" height="100" fill="none" stroke="#28a745" stroke-width="2" stroke-dasharray="5,5" />
+                            <rect x="510" y="170" width="170" height="100" fill="none" stroke="#28a745" stroke-width="2" stroke-dasharray="5,5" />
+                            
+                            <!-- Network Isolation -->
+                            <text x="400" y="140" class="diagram-text" style="font-size: 14px; font-weight: bold;">Software-Defined Network Isolation</text>
+                            
+                            <!-- Users -->
+                            <circle cx="195" cy="80" r="30" class="diagram-node" />
+                            <text x="195" y="85" class="diagram-text">User A</text>
+                            
+                            <circle cx="395" cy="80" r="30" class="diagram-node" />
+                            <text x="395" y="85" class="diagram-text">User B</text>
+                            
+                            <circle cx="595" cy="80" r="30" class="diagram-node" />
+                            <text x="595" y="85" class="diagram-text">User C</text>
+                            
+                            <!-- Connection Lines -->
+                            <line x1="195" y1="110" x2="195" y2="180" class="diagram-arrow" />
+                            <line x1="395" y1="110" x2="395" y2="180" class="diagram-arrow" />
+                            <line x1="595" y1="110" x2="595" y2="180" class="diagram-arrow" />
+                            
+                        </svg>
+                        <div class="diagram-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #e8f5e8; border: 1px solid #28a745;"></div>
+                                <span>Isolation Boundary</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #fff3cd; border: 1px solid #ffc107;"></div>
+                                <span>Hypervisor Layer</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f8d7da; border: 1px solid #dc3545;"></div>
+                                <span>Physical Infrastructure</span>
+                            </div>
+                        </div>
+                    </div>
+                    
                     <h4>Multi-Tenancy & Resource Isolation</h4>
                     <p>Understanding how cloud providers ensure security and performance isolation between customers:</p>
                     <ul>
@@ -202,6 +275,52 @@ function getAdvancedContent(moduleId) {
                     
                     <div class="highlight">
                         <strong>Key Insight:</strong> Azure uses both hypervisor and container technologies to provide different levels of isolation based on service requirements.
+                    </div>
+                    
+                    <div class="diagram-container">
+                        <h5>Elasticity vs Scalability Visualization</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Scalability (Manual) -->
+                            <text x="150" y="30" class="diagram-text" style="font-size: 16px; font-weight: bold;">Scalability (Manual)</text>
+                            
+                            <rect x="50" y="50" width="60" height="40" class="diagram-node" />
+                            <text x="80" y="75" class="diagram-text">Server 1</text>
+                            
+                            <rect x="130" y="50" width="60" height="40" class="diagram-node" />
+                            <text x="160" y="75" class="diagram-text">Server 2</text>
+                            
+                            <rect x="210" y="50" width="60" height="40" class="diagram-node" stroke-dasharray="5,5" />
+                            <text x="240" y="75" class="diagram-text">Server 3</text>
+                            <text x="240" y="85" class="diagram-text">(Added)</text>
+                            
+                            <!-- Load increase arrow -->
+                            <path d="M 80 120 Q 120 140 160 120" fill="none" stroke="#dc3545" stroke-width="2" marker-end="url(#arrowhead)" />
+                            <text x="120" y="150" class="diagram-text">Load Increase</text>
+                            
+                            <!-- Elasticity (Automatic) -->
+                            <text x="550" y="30" class="diagram-text" style="font-size: 16px; font-weight: bold;">Elasticity (Automatic)</text>
+                            
+                            <rect x="450" y="50" width="60" height="40" class="diagram-node" />
+                            <text x="480" y="70" class="diagram-text">Instance</text>
+                            <text x="480" y="82" class="diagram-text">Pool</text>
+                            
+                            <!-- Auto-scaling arrows -->
+                            <path d="M 520 70 Q 560 50 600 70" fill="none" stroke="#28a745" stroke-width="2" marker-end="url(#arrowhead)" />
+                            <path d="M 600 70 Q 560 90 520 70" fill="none" stroke="#ffc107" stroke-width="2" marker-end="url(#arrowhead)" />
+                            
+                            <text x="560" y="45" class="diagram-text" style="fill: #28a745;">Scale Out</text>
+                            <text x="560" y="105" class="diagram-text" style="fill: #ffc107;">Scale In</text>
+                            
+                            <rect x="620" y="50" width="80" height="40" class="diagram-node" />
+                            <text x="660" y="70" class="diagram-text">Auto-Scale</text>
+                            <text x="660" y="82" class="diagram-text">Controller</text>
+                            
+                            <!-- Demand curve -->
+                            <text x="400" y="180" class="diagram-text" style="font-size: 14px; font-weight: bold;">Demand Over Time</text>
+                            <path d="M 100 220 Q 200 190 300 220 Q 400 250 500 200 Q 600 180 700 210" 
+                                  fill="none" stroke="#0078d4" stroke-width="3" />
+                            <text x="400" y="280" class="diagram-text">Time →</text>
+                        </svg>
                     </div>
                     
                     <h4>Elasticity vs. Scalability</h4>
@@ -236,12 +355,126 @@ function getAdvancedContent(moduleId) {
                 <div class="advanced-concept">
                     <h3>Deep Dive into Service Models</h3>
                     
+                    <div class="diagram-container">
+                        <h5>Cloud Service Models Stack</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- SaaS Layer -->
+                            <rect x="100" y="50" width="600" height="80" class="diagram-layer saas" />
+                            <text x="400" y="80" class="diagram-text" style="font-size: 18px; font-weight: bold;">Software as a Service (SaaS)</text>
+                            <text x="200" y="105" class="diagram-text">Microsoft 365</text>
+                            <text x="320" y="105" class="diagram-text">Dynamics 365</text>
+                            <text x="440" y="105" class="diagram-text">Salesforce</text>
+                            <text x="560" y="105" class="diagram-text">Gmail</text>
+                            
+                            <!-- PaaS Layer -->
+                            <rect x="100" y="150" width="600" height="80" class="diagram-layer paas" />
+                            <text x="400" y="180" class="diagram-text" style="font-size: 18px; font-weight: bold;">Platform as a Service (PaaS)</text>
+                            <text x="200" y="205" class="diagram-text">App Service</text>
+                            <text x="320" y="205" class="diagram-text">Azure Functions</text>
+                            <text x="440" y="205" class="diagram-text">SQL Database</text>
+                            <text x="560" y="205" class="diagram-text">Kubernetes</text>
+                            
+                            <!-- IaaS Layer -->
+                            <rect x="100" y="250" width="600" height="80" class="diagram-layer iaas" />
+                            <text x="400" y="280" class="diagram-text" style="font-size: 18px; font-weight: bold;">Infrastructure as a Service (IaaS)</text>
+                            <text x="200" y="305" class="diagram-text">Virtual Machines</text>
+                            <text x="320" y="305" class="diagram-text">Storage</text>
+                            <text x="440" y="305" class="diagram-text">Networking</text>
+                            <text x="560" y="305" class="diagram-text">Load Balancers</text>
+                            
+                            <!-- Physical Infrastructure -->
+                            <rect x="100" y="350" width="600" height="80" class="diagram-layer" style="fill: #e0e0e0; stroke: #666;" />
+                            <text x="400" y="380" class="diagram-text" style="font-size: 18px; font-weight: bold;">Physical Infrastructure</text>
+                            <text x="200" y="405" class="diagram-text">Servers</text>
+                            <text x="320" y="405" class="diagram-text">Storage</text>
+                            <text x="440" y="405" class="diagram-text">Network Hardware</text>
+                            <text x="560" y="405" class="diagram-text">Datacenters</text>
+                            
+                            <!-- Responsibility Arrows -->
+                            <text x="50" y="90" class="diagram-text" style="font-size: 12px; transform: rotate(-90deg); transform-origin: 50px 90px;">Customer Responsibility</text>
+                            <text x="750" y="390" class="diagram-text" style="font-size: 12px; transform: rotate(-90deg); transform-origin: 750px 390px;">Microsoft Responsibility</text>
+                            
+                            <!-- Abstraction Level -->
+                            <path d="M 50 450 L 50 50" stroke="#6f42c1" stroke-width="3" marker-end="url(#arrowhead)" />
+                            <text x="20" y="250" class="diagram-text" style="font-size: 12px; transform: rotate(-90deg); transform-origin: 20px 250px;">Higher Abstraction</text>
+                        </svg>
+                        
+                        <div class="diagram-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #e8f5e8;"></div>
+                                <span>SaaS - Ready to use applications</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #fff3cd;"></div>
+                                <span>PaaS - Development platform</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f8d7da;"></div>
+                                <span>IaaS - Virtual infrastructure</span>
+                            </div>
+                        </div>
+                    </div>
+                    
                     <h4>Infrastructure as a Service (IaaS) - Advanced Concepts</h4>
                     <ul>
                         <li><strong>Bare metal servers:</strong> Direct hardware access for performance-critical applications</li>
                         <li><strong>Custom virtual machine images:</strong> Golden images and Infrastructure as Code</li>
                         <li><strong>Network virtualization:</strong> Software-defined networking (SDN) and micro-segmentation</li>
                     </ul>
+                    
+                    <div class="diagram-container">
+                        <h5>Microservices Architecture on PaaS</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- API Gateway -->
+                            <rect x="50" y="180" width="120" height="50" class="diagram-node" />
+                            <text x="110" y="210" class="diagram-text">API Gateway</text>
+                            
+                            <!-- Microservices -->
+                            <rect x="250" y="100" width="100" height="40" class="diagram-node" />
+                            <text x="300" y="125" class="diagram-text">User Service</text>
+                            
+                            <rect x="250" y="160" width="100" height="40" class="diagram-node" />
+                            <text x="300" y="185" class="diagram-text">Order Service</text>
+                            
+                            <rect x="250" y="220" width="100" height="40" class="diagram-node" />
+                            <text x="300" y="245" class="diagram-text">Payment Service</text>
+                            
+                            <rect x="250" y="280" width="100" height="40" class="diagram-node" />
+                            <text x="300" y="305" class="diagram-text">Inventory Service</text>
+                            
+                            <!-- Databases -->
+                            <rect x="450" y="100" width="80" height="40" class="diagram-layer paas" />
+                            <text x="490" y="125" class="diagram-text">User DB</text>
+                            
+                            <rect x="450" y="160" width="80" height="40" class="diagram-layer paas" />
+                            <text x="490" y="185" class="diagram-text">Order DB</text>
+                            
+                            <rect x="450" y="220" width="80" height="40" class="diagram-layer paas" />
+                            <text x="490" y="245" class="diagram-text">Payment DB</text>
+                            
+                            <rect x="450" y="280" width="80" height="40" class="diagram-layer paas" />
+                            <text x="490" y="305" class="diagram-text">Inventory DB</text>
+                            
+                            <!-- Message Queue -->
+                            <rect x="600" y="180" width="100" height="50" class="diagram-layer saas" />
+                            <text x="650" y="210" class="diagram-text">Service Bus</text>
+                            
+                            <!-- Connections -->
+                            <line x1="170" y1="205" x2="250" y2="120" class="diagram-arrow" />
+                            <line x1="170" y1="205" x2="250" y2="180" class="diagram-arrow" />
+                            <line x1="170" y1="205" x2="250" y2="240" class="diagram-arrow" />
+                            <line x1="170" y1="205" x2="250" y2="300" class="diagram-arrow" />
+                            
+                            <line x1="350" y1="120" x2="450" y2="120" class="diagram-arrow" />
+                            <line x1="350" y1="180" x2="450" y2="180" class="diagram-arrow" />
+                            <line x1="350" y1="240" x2="450" y2="240" class="diagram-arrow" />
+                            <line x1="350" y1="300" x2="450" y2="300" class="diagram-arrow" />
+                            
+                            <line x1="350" y1="180" x2="600" y2="205" class="data-flow" />
+                            <line x1="350" y1="240" x2="600" y2="205" class="data-flow" />
+                            
+                        </svg>
+                    </div>
                     
                     <div class="code-example">
 Azure Resource Manager Template Example:
@@ -290,6 +523,138 @@ Azure Resource Manager Template Example:
                 <div class="advanced-concept">
                     <h3>Sophisticated Deployment Models</h3>
                     
+                    <div class="diagram-container">
+                        <h5>Cloud Deployment Models Comparison</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Public Cloud -->
+                            <rect x="50" y="50" width="150" height="120" class="diagram-layer saas" />
+                            <text x="125" y="75" class="diagram-text" style="font-weight: bold;">Public Cloud</text>
+                            <text x="125" y="95" class="diagram-text">Azure</text>
+                            <text x="125" y="110" class="diagram-text">AWS</text>
+                            <text x="125" y="125" class="diagram-text">Google Cloud</text>
+                            
+                            <circle cx="125" cy="145" r="15" class="cloud-icon" />
+                            <text x="125" y="150" class="diagram-text" style="font-size: 10px; fill: white;">Cloud</text>
+                            
+                            <!-- Private Cloud -->
+                            <rect x="250" y="50" width="150" height="120" class="diagram-layer iaas" />
+                            <text x="325" y="75" class="diagram-text" style="font-weight: bold;">Private Cloud</text>
+                            <text x="325" y="95" class="diagram-text">On-premises</text>
+                            <text x="325" y="110" class="diagram-text">Dedicated</text>
+                            <text x="325" y="125" class="diagram-text">Single Tenant</text>
+                            
+                            <rect x="315" y="135" width="20" height="15" class="security-shield" />
+                            
+                            <!-- Hybrid Cloud -->
+                            <rect x="450" y="50" width="150" height="120" class="diagram-layer paas" />
+                            <text x="525" y="75" class="diagram-text" style="font-weight: bold;">Hybrid Cloud</text>
+                            <text x="525" y="95" class="diagram-text">Public + Private</text>
+                            <text x="525" y="110" class="diagram-text">Data Integration</text>
+                            <text x="525" y="125" class="diagram-text">Workload Portability</text>
+                            
+                            <!-- Connection lines for hybrid -->
+                            <line x1="450" y1="110" x2="400" y2="110" class="data-flow" />
+                            <line x1="450" y1="110" x2="200" y2="110" class="data-flow" />
+                            
+                            <!-- Community Cloud -->
+                            <rect x="300" y="200" width="150" height="100" class="diagram-layer" style="fill: #e3f2fd; stroke: #1976d2;" />
+                            <text x="375" y="225" class="diagram-text" style="font-weight: bold;">Community Cloud</text>
+                            <text x="375" y="245" class="diagram-text">Shared Infrastructure</text>
+                            <text x="375" y="260" class="diagram-text">Common Requirements</text>
+                            <text x="375" y="275" class="diagram-text">Gov/Healthcare/Finance</text>
+                            
+                            <!-- Characteristics -->
+                            <text x="400" y="350" class="diagram-text" style="font-size: 16px; font-weight: bold;">Key Characteristics</text>
+                            
+                            <!-- Public characteristics -->
+                            <text x="125" y="380" class="diagram-text" style="font-size: 11px;">• Cost effective</text>
+                            <text x="125" y="395" class="diagram-text" style="font-size: 11px;">• High scalability</text>
+                            <text x="125" y="410" class="diagram-text" style="font-size: 11px;">• No maintenance</text>
+                            <text x="125" y="425" class="diagram-text" style="font-size: 11px;">• Shared resources</text>
+                            
+                            <!-- Private characteristics -->
+                            <text x="325" y="380" class="diagram-text" style="font-size: 11px;">• High security</text>
+                            <text x="325" y="395" class="diagram-text" style="font-size: 11px;">• Full control</text>
+                            <text x="325" y="410" class="diagram-text" style="font-size: 11px;">• Compliance</text>
+                            <text x="325" y="425" class="diagram-text" style="font-size: 11px;">• Higher cost</text>
+                            
+                            <!-- Hybrid characteristics -->
+                            <text x="525" y="380" class="diagram-text" style="font-size: 11px;">• Flexibility</text>
+                            <text x="525" y="395" class="diagram-text" style="font-size: 11px;">• Cost optimization</text>
+                            <text x="525" y="410" class="diagram-text" style="font-size: 11px;">• Gradual migration</text>
+                            <text x="525" y="425" class="diagram-text" style="font-size: 11px;">• Complex management</text>
+                        </svg>
+                        
+                        <div class="diagram-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #e8f5e8;"></div>
+                                <span>Public - Shared, cost-effective</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f8d7da;"></div>
+                                <span>Private - Dedicated, secure</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #fff3cd;"></div>
+                                <span>Hybrid - Best of both worlds</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-container">
+                        <h5>Hybrid Cloud Architecture Pattern</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- On-premises -->
+                            <rect x="50" y="100" width="200" height="200" class="diagram-layer iaas" />
+                            <text x="150" y="130" class="diagram-text" style="font-size: 16px; font-weight: bold;">On-Premises</text>
+                            
+                            <rect x="80" y="150" width="60" height="40" class="diagram-node" />
+                            <text x="110" y="175" class="diagram-text">Critical Apps</text>
+                            
+                            <rect x="160" y="150" width="60" height="40" class="diagram-node" />
+                            <text x="190" y="175" class="diagram-text">Legacy Systems</text>
+                            
+                            <rect x="80" y="210" width="60" height="40" class="diagram-node" />
+                            <text x="110" y="235" class="diagram-text">Sensitive Data</text>
+                            
+                            <rect x="160" y="210" width="60" height="40" class="diagram-node" />
+                            <text x="190" y="235" class="diagram-text">Compliance</text>
+                            
+                            <!-- Azure Cloud -->
+                            <rect x="500" y="100" width="200" height="200" class="diagram-layer saas" />
+                            <text x="600" y="130" class="diagram-text" style="font-size: 16px; font-weight: bold;">Azure Cloud</text>
+                            
+                            <rect x="530" y="150" width="60" height="40" class="diagram-node" />
+                            <text x="560" y="175" class="diagram-text">Web Apps</text>
+                            
+                            <rect x="610" y="150" width="60" height="40" class="diagram-node" />
+                            <text x="640" y="175" class="diagram-text">Analytics</text>
+                            
+                            <rect x="530" y="210" width="60" height="40" class="diagram-node" />
+                            <text x="560" y="235" class="diagram-text">Dev/Test</text>
+                            
+                            <rect x="610" y="210" width="60" height="40" class="diagram-node" />
+                            <text x="640" y="235" class="diagram-text">Backup</text>
+                            
+                            <!-- Connections -->
+                            <rect x="300" y="150" width="150" height="100" class="diagram-layer paas" />
+                            <text x="375" y="180" class="diagram-text" style="font-weight: bold;">Azure Arc</text>
+                            <text x="375" y="200" class="diagram-text">Hybrid Management</text>
+                            <text x="375" y="220" class="diagram-text">Unified Control Plane</text>
+                            
+                            <!-- VPN/ExpressRoute -->
+                            <ellipse cx="375" cy="320" rx="80" ry="20" class="diagram-node" />
+                            <text x="375" y="325" class="diagram-text">VPN/ExpressRoute</text>
+                            
+                            <!-- Connection lines -->
+                            <line x1="250" y1="200" x2="300" y2="200" class="data-flow" />
+                            <line x1="450" y1="200" x2="500" y2="200" class="data-flow" />
+                            <line x1="150" y1="300" x2="375" y2="300" class="data-flow" />
+                            <line x1="600" y1="300" x2="375" y2="300" class="data-flow" />
+                            
+                        </svg>
+                    </div>
+                    
                     <h4>Hybrid Cloud Architecture Patterns</h4>
                     <ul>
                         <li><strong>Cloud bursting:</strong> Temporary extension to public cloud during peak loads</li>
@@ -299,6 +664,17 @@ Azure Resource Manager Template Example:
                     
                     <div class="highlight">
                         <strong>Azure Arc:</strong> Extends Azure services and management to any infrastructure, enabling true hybrid scenarios.
+                    </div>
+                    
+                    <h4>Multi-Cloud Strategies</h4>
+                    <ul>
+                        <li><strong>Best-of-breed approach:</strong> Using different providers for different services</li>
+                        <li><strong>Vendor diversification:</strong> Reducing risk through provider redundancy</li>
+                        <li><strong>Geographic requirements:</strong> Compliance with different regional regulations</li>
+                    </ul>
+                    
+                    <div class="warning">
+                        <strong>Multi-Cloud Complexity:</strong> While reducing vendor lock-in, multi-cloud increases operational complexity and may increase costs.
                     </div>
                 </div>
             `
@@ -310,6 +686,159 @@ Azure Resource Manager Template Example:
                 <div class="advanced-concept">
                     <h3>Security Responsibility Matrix</h3>
                     
+                    <div class="diagram-container">
+                        <h5>Shared Responsibility Model by Service Type</h5>
+                        <svg class="diagram-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Headers -->
+                            <text x="150" y="30" class="diagram-text" style="font-size: 14px; font-weight: bold;">On-Premises</text>
+                            <text x="300" y="30" class="diagram-text" style="font-size: 14px; font-weight: bold;">IaaS</text>
+                            <text x="450" y="30" class="diagram-text" style="font-size: 14px; font-weight: bold;">PaaS</text>
+                            <text x="600" y="30" class="diagram-text" style="font-size: 14px; font-weight: bold;">SaaS</text>
+                            <text x="750" y="30" class="diagram-text" style="font-size: 14px; font-weight: bold;">Responsibility</text>
+                            
+                            <!-- Data & Content -->
+                            <rect x="100" y="50" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="50" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="400" y="50" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="550" y="50" width="50" height="30" class="diagram-layer iaas" />
+                            <text x="700" y="70" class="diagram-text">Data & Content</text>
+                            
+                            <!-- Identity & Access -->
+                            <rect x="100" y="90" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="90" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="400" y="90" width="50" height="30" class="diagram-layer paas" />
+                            <rect x="550" y="90" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="110" class="diagram-text">Identity & Access</text>
+                            
+                            <!-- Devices & Endpoints -->
+                            <rect x="100" y="130" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="130" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="400" y="130" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="550" y="130" width="50" height="30" class="diagram-layer iaas" />
+                            <text x="700" y="150" class="diagram-text">Devices & Endpoints</text>
+                            
+                            <!-- Applications -->
+                            <rect x="100" y="170" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="170" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="400" y="170" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="550" y="170" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="190" class="diagram-text">Applications</text>
+                            
+                            <!-- Operating System -->
+                            <rect x="100" y="210" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="210" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="400" y="210" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="550" y="210" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="230" class="diagram-text">Operating System</text>
+                            
+                            <!-- Network Controls -->
+                            <rect x="100" y="250" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="250" width="50" height="30" class="diagram-layer paas" />
+                            <rect x="400" y="250" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="550" y="250" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="270" class="diagram-text">Network Controls</text>
+                            
+                            <!-- Physical Hosts -->
+                            <rect x="100" y="290" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="290" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="400" y="290" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="550" y="290" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="310" class="diagram-text">Physical Hosts</text>
+                            
+                            <!-- Physical Network -->
+                            <rect x="100" y="330" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="330" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="400" y="330" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="550" y="330" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="350" class="diagram-text">Physical Network</text>
+                            
+                            <!-- Physical Datacenter -->
+                            <rect x="100" y="370" width="50" height="30" class="diagram-layer iaas" />
+                            <rect x="250" y="370" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="400" y="370" width="50" height="30" class="diagram-layer saas" />
+                            <rect x="550" y="370" width="50" height="30" class="diagram-layer saas" />
+                            <text x="700" y="390" class="diagram-text">Physical Datacenter</text>
+                            
+                            <!-- Legend indicators -->
+                            <text x="450" y="450" class="diagram-text" style="font-size: 16px; font-weight: bold;">Responsibility Legend</text>
+                            
+                            <!-- Customer Responsibility -->
+                            <rect x="200" y="470" width="30" height="20" class="diagram-layer iaas" />
+                            <text x="240" y="485" class="diagram-text">Customer Responsibility</text>
+                            
+                            <!-- Shared Responsibility -->
+                            <rect x="450" y="470" width="30" height="20" class="diagram-layer paas" />
+                            <text x="490" y="485" class="diagram-text">Shared Responsibility</text>
+                            
+                            <!-- Microsoft Responsibility -->
+                            <rect x="200" y="500" width="30" height="20" class="diagram-layer saas" />
+                            <text x="240" y="515" class="diagram-text">Microsoft Responsibility</text>
+                            
+                            <!-- Zero Trust principles -->
+                            <text x="450" y="550" class="diagram-text" style="font-size: 14px; font-weight: bold;">Zero Trust: Verify Explicitly, Least Privilege, Assume Breach</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="diagram-container">
+                        <h5>Zero Trust Security Architecture</h5>
+                        <svg class="diagram-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- User -->
+                            <circle cx="100" cy="200" r="30" class="diagram-node" />
+                            <text x="100" y="205" class="diagram-text">User</text>
+                            
+                            <!-- Identity Verification -->
+                            <rect x="200" y="150" width="100" height="40" class="security-shield" />
+                            <text x="250" y="175" class="diagram-text" style="fill: white;">Identity</text>
+                            <text x="250" y="185" class="diagram-text" style="fill: white;">Verification</text>
+                            
+                            <!-- Device Trust -->
+                            <rect x="200" y="210" width="100" height="40" class="security-shield" />
+                            <text x="250" y="235" class="diagram-text" style="fill: white;">Device Trust</text>
+                            
+                            <!-- Policy Engine -->
+                            <rect x="350" y="170" width="100" height="60" class="diagram-layer paas" />
+                            <text x="400" y="195" class="diagram-text">Policy Engine</text>
+                            <text x="400" y="210" class="diagram-text">Risk Assessment</text>
+                            
+                            <!-- Applications -->
+                            <rect x="500" y="120" width="80" height="40" class="diagram-node" />
+                            <text x="540" y="145" class="diagram-text">App A</text>
+                            
+                            <rect x="500" y="180" width="80" height="40" class="diagram-node" />
+                            <text x="540" y="205" class="diagram-text">App B</text>
+                            
+                            <rect x="500" y="240" width="80" height="40" class="diagram-node" />
+                            <text x="540" y="265" class="diagram-text">App C</text>
+                            
+                            <!-- Data -->
+                            <rect x="650" y="170" width="80" height="60" class="diagram-layer saas" />
+                            <text x="690" y="195" class="diagram-text">Protected</text>
+                            <text x="690" y="210" class="diagram-text">Data</text>
+                            
+                            <!-- Connections with conditional access -->
+                            <line x1="130" y1="200" x2="200" y2="170" class="diagram-arrow" />
+                            <line x1="130" y1="200" x2="200" y2="230" class="diagram-arrow" />
+                            
+                            <line x1="300" y1="170" x2="350" y2="190" class="diagram-arrow" />
+                            <line x1="300" y1="230" x2="350" y2="210" class="diagram-arrow" />
+                            
+                            <line x1="450" y1="185" x2="500" y2="140" class="diagram-arrow" />
+                            <line x1="450" y1="200" x2="500" y2="200" class="diagram-arrow" />
+                            <line x1="450" y1="215" x2="500" y2="260" class="diagram-arrow" />
+                            
+                            <line x1="580" y1="200" x2="650" y2="200" class="data-flow" />
+                            
+                            <!-- Trust boundaries -->
+                            <circle cx="400" cy="200" r="120" fill="none" stroke="#ffc107" stroke-width="2" stroke-dasharray="10,5" />
+                            <text x="400" y="90" class="diagram-text" style="font-size: 12px; fill: #ffc107;">Zero Trust Boundary</text>
+                            
+                            <!-- Verification points -->
+                            <text x="250" y="130" class="diagram-text" style="font-size: 10px;">MFA Required</text>
+                            <text x="400" y="130" class="diagram-text" style="font-size: 10px;">Risk-based Access</text>
+                            <text x="540" y="100" class="diagram-text" style="font-size: 10px;">Least Privilege</text>
+                        </svg>
+                    </div>
+                    
                     <h4>Zero Trust Security Model</h4>
                     <ul>
                         <li><strong>Never trust, always verify:</strong> Every access request is authenticated and authorized</li>
@@ -319,6 +848,18 @@ Azure Resource Manager Template Example:
                     
                     <div class="highlight">
                         <strong>Azure Security Center:</strong> Provides unified security management and threat protection across hybrid cloud workloads.
+                    </div>
+                    
+                    <h4>Compliance Frameworks</h4>
+                    <ul>
+                        <li><strong>SOC 2 Type II:</strong> Security, availability, processing integrity controls</li>
+                        <li><strong>ISO 27001:</strong> Information security management systems</li>
+                        <li><strong>GDPR compliance:</strong> Data protection and privacy regulations</li>
+                        <li><strong>HIPAA:</strong> Healthcare information protection requirements</li>
+                    </ul>
+                    
+                    <div class="tip">
+                        <strong>Azure Sentinel:</strong> Cloud-native SIEM (Security Information and Event Management) that uses AI to detect threats.
                     </div>
                 </div>
             `

@@ -717,6 +717,175 @@ body {
     margin: 1rem 0;
 }
 
+/* Diagram Styles */
+.diagram-container {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.diagram-container h5 {
+    color: #6f42c1;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.diagram-svg {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+}
+
+.diagram-node {
+    fill: #ffffff;
+    stroke: #6f42c1;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.diagram-node:hover {
+    fill: #6f42c1;
+    stroke: #563d7c;
+    stroke-width: 3;
+}
+
+.diagram-node:hover + .diagram-text {
+    fill: #ffffff;
+    font-weight: bold;
+}
+
+.diagram-text {
+    fill: #333;
+    font-size: 12px;
+    font-weight: 500;
+    text-anchor: middle;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.diagram-arrow {
+    fill: none;
+    stroke: #0078d4;
+    stroke-width: 2;
+    marker-end: url(#arrowhead);
+    animation: flowAnimation 3s infinite linear;
+}
+
+.diagram-flow-dot {
+    fill: #0078d4;
+    r: 3;
+    animation: dotFlow 3s infinite linear;
+}
+
+@keyframes flowAnimation {
+    0% { stroke-dasharray: 0 10; }
+    100% { stroke-dasharray: 10 0; }
+}
+
+@keyframes dotFlow {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.diagram-layer {
+    fill: #e3f2fd;
+    stroke: #1976d2;
+    stroke-width: 1.5;
+    opacity: 0.8;
+}
+
+.diagram-layer.saas { fill: #e8f5e8; stroke: #28a745; }
+.diagram-layer.paas { fill: #fff3cd; stroke: #ffc107; }
+.diagram-layer.iaas { fill: #f8d7da; stroke: #dc3545; }
+
+.diagram-legend {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.cloud-icon {
+    fill: #0078d4;
+    opacity: 0.7;
+}
+
+.security-shield {
+    fill: #28a745;
+    stroke: #1e7e34;
+    stroke-width: 1;
+}
+
+.data-flow {
+    fill: none;
+    stroke: #ffc107;
+    stroke-width: 3;
+    stroke-dasharray: 5,5;
+    animation: dataFlowAnimation 2s infinite linear;
+}
+
+@keyframes dataFlowAnimation {
+    to {
+        stroke-dashoffset: -10;
+    }
+}
+
+.interactive-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.diagram-container:hover .interactive-tooltip {
+    opacity: 1;
+}
+
+/* Responsive diagram adjustments */
+@media (max-width: 768px) {
+    .diagram-container {
+        padding: 1rem;
+    }
+    
+    .diagram-text {
+        font-size: 10px;
+    }
+    
+    .diagram-legend {
+        gap: 1rem;
+    }
+}
+
 /* Learning content styles */
 .learning-content h3 {
     color: #0078d4;
